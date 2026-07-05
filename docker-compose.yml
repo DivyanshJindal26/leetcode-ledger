@@ -1,0 +1,9 @@
+services:
+  lc-ledger:
+    build: .
+    container_name: lc-ledger
+    ports:
+      - "8321:8000"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

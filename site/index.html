@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LC Ledger — company-wise problem tracker</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📒</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">LC</span>
+    <div class="brand-text">
+      <h1>LC Ledger</h1>
+      <span class="brand-sub" id="brandSub">company-wise problem tracker</span>
+    </div>
+  </div>
+
+  <div class="global-progress" id="globalProgress" title="Overall progress by difficulty">
+    <div class="gp-bar" id="gpBar" aria-hidden="true"></div>
+    <div class="gp-label" id="gpLabel"></div>
+  </div>
+
+  <nav class="view-tabs" role="tablist">
+    <button class="tab active" id="tabProblems" role="tab" aria-selected="true">Problems</button>
+    <button class="tab" id="tabStats" role="tab" aria-selected="false">Stats</button>
+  </nav>
+
+  <div class="topbar-actions">
+    <span class="user-badge" id="userBadge" hidden></span>
+    <button class="btn-ghost" id="btnExport" title="Download your progress as JSON">Export</button>
+    <button class="btn-ghost" id="btnImport" title="Restore progress from a JSON file">Import</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <button class="btn-ghost" id="btnTheme" title="Toggle light / dark">◐</button>
+    <button class="btn-ghost" id="btnLogout" hidden>Log out</button>
+  </div>
+</header>
+
+<div class="auth-overlay" id="authOverlay" hidden>
+  <form class="auth-card" id="authForm">
+    <span class="brand-mark">LC</span>
+    <h2>LC Ledger</h2>
+    <p class="auth-sub">Log in or create an account to track your progress.</p>
+    <input type="email" id="authEmail" placeholder="Email" autocomplete="email" required>
+    <input type="password" id="authPass" placeholder="Password (6+ characters)" autocomplete="current-password" required minlength="6">
+    <div class="auth-err" id="authErr" role="alert"></div>
+    <div class="auth-actions">
+      <button type="submit" id="btnLogin">Log in</button>
+      <button type="button" id="btnRegister">Create account</button>
+    </div>
+  </form>
+</div>
+
+<div class="layout" id="viewProblems">
+
+  <aside class="sidebar">
+    <div class="side-search">
+      <input type="search" id="companySearch" placeholder="Filter companies…" aria-label="Filter companies">
+    </div>
+    <div class="company-list" id="companyList"></div>
+  </aside>
+
+  <main class="main">
+    <div class="filters">
+      <input type="search" id="problemSearch" placeholder="Search problems or topics…" aria-label="Search problems">
+
+      <div class="chip-group" id="diffChips" role="group" aria-label="Difficulty">
+        <button class="chip" data-diff="0">Easy</button>
+        <button class="chip" data-diff="1">Medium</button>
+        <button class="chip" data-diff="2">Hard</button>
+      </div>
+
+      <div class="chip-group" id="statusChips" role="group" aria-label="Status">
+        <button class="chip" data-status="done">Done</button>
+        <button class="chip" data-status="todo">To do</button>
+        <button class="chip" data-status="self">Self</button>
+        <button class="chip" data-status="peeked">Peeked</button>
+      </div>
+
+      <select id="timeframeSel" aria-label="Asked within" disabled title="Pick a company to filter by recency">
+        <option value="4">Any period</option>
+        <option value="0">Last 30 days</option>
+        <option value="1">Last 3 months</option>
+        <option value="2">Last 6 months</option>
+        <option value="3">Older than 6 months</option>
+      </select>
+
+      <select id="topicSel" aria-label="Topic">
+        <option value="">All topics</option>
+      </select>
+
+      <select id="sortSel" aria-label="Sort by">
+        <option value="freq">Sort: frequency</option>
+        <option value="title">Sort: title</option>
+        <option value="diff">Sort: difficulty</option>
+        <option value="acc">Sort: acceptance</option>
+        <option value="companies">Sort: # companies</option>
+        <option value="rating">Sort: my rating</option>
+        <option value="recent">Sort: recently done</option>
+      </select>
+    </div>
+
+    <div class="result-meta" id="resultMeta"></div>
+
+    <div class="table-wrap">
+      <table class="ptable">
+        <thead>
+          <tr>
+            <th class="col-done">✓</th>
+            <th class="col-title">Problem</th>
+            <th class="col-diff">Diff</th>
+            <th class="col-freq" id="freqHead">Cos</th>
+            <th class="col-acc" title="LeetCode acceptance rate">Acc</th>
+            <th class="col-rating" title="How hard it felt for you: 1 = breeze, 5 = brutal">Felt like</th>
+            <th class="col-self" title="Did you solve it yourself or check the solution?">How</th>
+          </tr>
+        </thead>
+        <tbody id="ptbody"></tbody>
+      </table>
+      <div class="show-more-wrap">
+        <button class="btn-more" id="btnMore" hidden>Show more</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<main class="stats" id="viewStats" hidden>
+  <div class="stats-inner" id="statsInner"></div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

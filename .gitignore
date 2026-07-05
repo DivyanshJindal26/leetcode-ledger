@@ -1,0 +1,11 @@
+# External upstream clone (see README: clone leetcode-company-wise-problems here)
+repo-data/
+
+# Runtime SQLite data (per-user accounts + progress)
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
